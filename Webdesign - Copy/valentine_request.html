@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Be My Valentine?</title>
+
+    <!-- Google Fonts for Old English style -->
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&display=swap" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            overflow: hidden;
+            transition: background-image 0.5s ease, background-color 0.5s ease;
+            background-image: url('jinxx-ekko.jpg'); /* Initial Jinx & Ekko background */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Easier to read serif font for the main Valentine message */
+        #bubble {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            color: white;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.4;
+        }
+
+        #bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 20px;
+            border-style: solid;
+            border-color: rgba(0, 0, 0, 0.5) transparent transparent transparent;
+        }
+
+        .button {
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+            padding: 15px 30px;
+            cursor: pointer;
+            border: 2px solid #ff1c6d;
+            border-radius: 10px;
+            background-color: #fff;
+            color: #ff1c6d;
+            transition: transform 0.3s;
+            position: absolute;
+        }
+
+        .button:hover {
+            transform: scale(1.1);
+        }
+
+        .button-no {
+            left: 20%;
+            top: 50%;
+        }
+
+        .button-yes {
+            left: 60%;
+            top: 50%;
+        }
+
+        #message {
+            font-family: 'IM Fell English', serif;
+            font-size: 32px;
+            color: #ff1c6d;
+            margin-top: 50px;
+            display: none;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 15px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #shyText {
+            font-family: 'IM Fell English', serif;
+            font-size: 22px;
+            color: #ff1c6d;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #shyText.show {
+            opacity: 1;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bubble">
+        Whence the moon doth light the darkened skies,<br />
+        With this humble plea, I dost seek thy heart.<br />
+        In thy gaze, I find mine soul’s delight,<br />
+        Wilt thou, dear one, be mine for all of time?
+    </div>
+
+    <br />
+
+    <button class="button button-no" id="noButton">No</button>
+    <button class="button button-yes" id="yesButton">Yes</button>
+
+    <div id="shyText">The No button is kinda shy 🙈</div>
+
+    <div id="message">
+        <p>
+            “EHEHEHEHE AGI… you’re bound to me now.<br />
+            Even in another life.” 💙
+        </p>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('noButton');
+        const yesButton = document.getElementById('yesButton');
+        const message = document.getElementById('message');
+        const shyText = document.getElementById('shyText');
+        const body = document.body;
+        const bubble = document.getElementById('bubble');
+
+        const shyMessages = [
+            'The No button is kinda shy 🙈',
+            'It panicked 😳',
+            'Too nervous to say no 💨',
+            'Social anxiety won 😭',
+            'No button said: absolutely not 😅',
+        ];
+
+        // Preload Bride background for smooth switch
+
+
+        const brideBg = new Image();
+        brideBg.src = 'bride.jpg';
+        noButton.addEventListener('mousemove', () => {
+            // Move No button randomly to "run away"
+            const randomX = Math.random() * 80 + 10;
+            const randomY = Math.random() * 80 + 10;
+            noButton.style.left = randomX + '%';
+            noButton.style.top = randomY + '%';
+
+            const randomMessage = shyMessages[Math.floor(Math.random() * shyMessages.length)];
+            shyText.textContent = randomMessage;
+            shyText.classList.add('show');
+        });
+
+        yesButton.addEventListener('click', () => {
+            message.style.display = 'block';
+            yesButton.style.display = 'none';
+            noButton.style.display = 'none';
+            bubble.style.display = 'none';
+            shyText.style.display = 'none';
+
+            body.style.backgroundImage = "url('bride.jpg')";
+            body.style.backgroundSize = 'cover';
+            body.style.backgroundPosition = 'center';
+
+            startHearts();
+        });
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-20px';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.animation = 'floatUp 4s linear';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
+
+
